@@ -1,3 +1,4 @@
+import { analyze } from './display.mjs'
 const $ = (s) => document.querySelector(s)
 const controls = $('#controls'),
   plot = $('#plot'),
@@ -101,6 +102,7 @@ sliders(
     [0, 80, 1],
   ],
   (args) => {
+    analyze(args)
     const r = study(args)
     rows = report(args)
     metrics([
