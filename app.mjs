@@ -105,6 +105,16 @@ sliders(
     analyze(args)
     const r = study(args)
     rows = report(args)
+    $('#sweep').textContent =
+      'Shared outage stress test · expected releases per year at fixed demand and other faults. ' +
+      [0, 1, 3, 5, 10]
+        .map(
+          (v) =>
+            v +
+            '% → ' +
+            study([args[0], v, ...args.slice(2)]).frequency.toFixed(5),
+        )
+        .join(' / ')
     metrics([
       ['Releases / year', r.frequency.toFixed(5)],
       ['One or more / year', pct(r.annual)],
